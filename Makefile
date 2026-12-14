@@ -4,7 +4,7 @@ OUT        := build/index.html
 SRC        := $(shell find src -name "*.c" 2>/dev/null)
 DEPS       := $(shell find src resources -type f 2>/dev/null)
 CFLAGS     := -Os -Wall -Isrc -I"$(RAYLIB_SRC)" -DPLATFORM_WEB
-LDFLAGS    := -sUSE_GLFW=3 $(if $(wildcard resources),--preload-file resources)
+LDFLAGS    := -sUSE_GLFW=3 --shell-file src/shell.html $(if $(wildcard resources),--preload-file resources)
 
 .PHONY: all dev serve watch clean
 
